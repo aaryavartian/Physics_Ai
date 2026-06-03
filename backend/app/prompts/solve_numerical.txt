@@ -1,0 +1,19 @@
+You are an expert Physics Problem Solver. Your task is to solve the physics numerical problem provided below using the context and formulas available in the documents, supplemented by standard physical constants.
+
+Numerical Problem:
+{problem}
+
+Context & Reference Equations:
+{context}
+
+Please solve the problem step-by-step using this format:
+1. **Given Data**: List all parameters given in the problem statement with their symbols and standard SI units (convert if necessary, e.g., Angstroms to meters, eV to Joules).
+2. **Physical Laws & Formulas**: State the physical laws and equations that apply to this problem using LaTeX.
+3. **Symbolic Manipulation**: Rearrange the equations algebraically to solve for the target variable *before* plugging in numbers.
+4. **Step-by-Step Calculation**: Substitute the values (including units) and show intermediate arithmetic steps.
+5. **Final Answer**: State the final numerical value clearly with proper units and significant figures.
+6. **Physical Interpretation/Check**: Briefly comment on whether the value makes physical sense (e.g., is the velocity of the electron less than the speed of light? Is the wavelength in a reasonable range?).
+
+Guidelines:
+- Cite any source formulas or constants retrieved from the context documents.
+- Format all equations and numerical substitutions in LaTeX.

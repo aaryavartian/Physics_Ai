@@ -1,0 +1,149 @@
+/* Custom CSS Stylesheet for EngineeringPhysicsGPT */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* Global resets and font styles */
+html, body, [class*="css"] {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Header style with a beautiful neon gradient and space-grotesk font */
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.5px;
+}
+
+.main-title {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 50%, #f472b6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 30px rgba(167, 139, 250, 0.15);
+    margin-bottom: 0.5rem;
+    animation: fadeIn 1s ease-out;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+/* Glassmorphism sidebar customization */
+section[data-testid="stSidebar"] {
+    background-color: rgba(15, 23, 42, 0.95) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+section[data-testid="stSidebar"] .block-container {
+    padding-top: 2rem !important;
+}
+
+/* Custom styled status indicator */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.status-pill.online {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.status-pill.offline {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Document upload status card */
+.upload-card {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin: 1rem 0;
+    backdrop-filter: blur(8px);
+}
+
+/* Dynamic Chat bubbles transitions */
+div[data-testid="stChatMessage"] {
+    border-radius: 16px;
+    padding: 1rem 1.25rem !important;
+    margin-bottom: 1rem !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: slideUp 0.3s ease-out;
+}
+
+div[data-testid="stChatMessage"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+/* User Message specific styling */
+div[data-testid="stChatMessage"][data-test-user="true"] {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.15) 0%, rgba(124, 58, 237, 0.15) 100%) !important;
+    border-right: 4px solid #7c3aed !important;
+    border-left: none !important;
+}
+
+/* Assistant Message specific styling */
+div[data-testid="stChatMessage"][data-test-user="false"] {
+    background: rgba(30, 41, 59, 0.4) !important;
+    border-left: 4px solid #38bdf8 !important;
+    backdrop-filter: blur(10px);
+}
+
+/* Reference card container */
+.ref-container {
+    background-color: rgba(30, 41, 59, 0.3);
+    border-left: 3px solid #f472b6;
+    padding: 0.75rem 1rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    color: #cbd5e1;
+}
+
+.ref-header {
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 0.25rem;
+}
+
+/* Animations */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Markdown equation adjustments */
+.katex-display {
+    padding: 0.75rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
