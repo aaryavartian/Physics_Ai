@@ -1,4 +1,4 @@
-# EngineeringPhysicsGPT
+# Physics_AI
 
 A production-ready Retrieval-Augmented Generation (RAG) system for Engineering Physics, built using FastAPI, Streamlit, LangChain, ChromaDB, and Google Gemini API.
 
