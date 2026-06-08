@@ -1,6 +1,6 @@
 import os
 import shutil
-from typing import List
+from typing import List, Optional
 from fastapi import APIRouter, UploadFile, File, HTTPException, status
 from backend.app.core.config import settings
 from backend.app.models import schemas
@@ -16,7 +16,7 @@ router = APIRouter(prefix="/api")
 @router.get("/health", response_model=dict)
 def health_check():
     """Simple service health validation."""
-    return {"status": "healthy", "service": "EngineeringPhysicsGPT"}
+    return {"status": "healthy", "service": "Physics_AI"}
 
 @router.get("/status", response_model=schemas.StatusResponse)
 def get_database_status():
