@@ -2,7 +2,7 @@ from altair.utils import Optional
 import os
 from typing import List, Dict, Any
 from langchain_chroma import Chroma
-from langchain_google_genai import GoogleGenAIEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_core.documents import Document
 from backend.app.core.config import settings
 from loguru import logger
@@ -17,11 +17,11 @@ class VectorStoreService:
         self._vector_store = None
 
     @property
-    def embeddings(self) -> GoogleGenAIEmbeddings:
-        """Instantiate GoogleGenAIEmbeddings."""
+    def embeddings(self) -> GoogleGenerativeAIEmbeddings:
+        """Instantiate GoogleGenerativeAIEmbeddings."""
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY is missing. Please configure it in your settings.")
-        return GoogleGenAIEmbeddings(
+        return GoogleGenerativeAIEmbeddings(
             model=settings.EMBEDDING_MODEL,
             google_api_key=self.api_key
         )

@@ -82,7 +82,7 @@ class RAGService:
              "- If the answer cannot be found in the context, search your internal general knowledge of Engineering Physics, "
              "but explicitly state at the beginning of your response: 'I couldn't find the answer directly in the uploaded documents, "
              "so here is an answer based on general engineering physics principles:'\n"
-             "- For all math and physics formulas, equations, or constants, use LaTeX syntax (e.g. $E=mc^2$ or inline $\\Psi$ or block $$\\hat{H}\\Psi = E\\Psi$$).\n"
+             "- For all math and physics formulas, equations, or constants, use LaTeX syntax (e.g. $E=mc^2$ or inline $\\Psi$ or block $$\\hat{{H}}\\Psi = E\\Psi$$).\n"
              "- Cite specific documents and pages when referencing details from the context.\n\n"
              "Context:\n{context}"),
             ("human", "{question}")
