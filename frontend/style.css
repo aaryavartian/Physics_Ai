@@ -2,12 +2,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 /* Global resets and font styles */
-html, body, [class*="css"] {
+html,
+body,
+[class*="css"] {
     font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* Header style with a beautiful neon gradient and space-grotesk font */
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     font-family: 'Space Grotesk', sans-serif;
     letter-spacing: -0.5px;
 }
@@ -17,6 +21,7 @@ h1, h2, h3 {
     font-weight: 700;
     background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 50%, #f472b6 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     text-shadow: 0 10px 30px rgba(167, 139, 250, 0.15);
     margin-bottom: 0.5rem;
@@ -86,7 +91,7 @@ div[data-testid="stChatMessage"] {
 
 div[data-testid="stChatMessage"]:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 }
 
 /* User Message specific styling */
@@ -126,6 +131,7 @@ div[data-testid="stChatMessage"][data-test-user="false"] {
         opacity: 0;
         transform: translateY(15px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -136,6 +142,7 @@ div[data-testid="stChatMessage"][data-test-user="false"] {
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }

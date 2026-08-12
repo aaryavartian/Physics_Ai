@@ -30,10 +30,10 @@ app.include_router(api_router)
 @app.on_event("startup")
 def startup_event():
     logger.info("Initializing EngineeringPhysicsGPT API Backend Service...")
-    if not settings.GEMINI_API_KEY:
-        logger.error("WARNING: GEMINI_API_KEY is not configured. LLM and Embedding features will not work.")
+    if not settings.GROQ_API_KEY:
+        logger.error("WARNING: GROQ_API_KEY is not configured. LLM features will not work.")
     else:
-        logger.info("GEMINI_API_KEY detected successfully.")
+        logger.info("GROQ_API_KEY detected successfully.")
 
 @app.get("/")
 def read_root():

@@ -21,7 +21,7 @@ def health_check():
 @router.get("/status", response_model=schemas.StatusResponse)
 def get_database_status():
     """Fetch status of ChromaDB vector store including list of documents."""
-    is_configured = bool(settings.GEMINI_API_KEY)
+    is_configured = bool(settings.GROQ_API_KEY)
     
     db_status = vector_store_service.get_status()
     

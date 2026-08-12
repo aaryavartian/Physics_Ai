@@ -73,7 +73,7 @@ with st.sidebar:
 
     model_option = st.selectbox(
         "Generative LLM Model",
-        options=["gemini-1.5-flash", "gemini-1.5-pro"],
+        options=["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "mixtral-8x7b-32768"],
         index=0
     )
 
@@ -123,9 +123,9 @@ with st.sidebar:
 st.markdown('<div class="main-title">Engineering Physics GPT</div>', unsafe_allow_html=True)
 st.markdown(f'<div class="subtitle">Active Channel: <b>{st.session_state.active_subject}</b></div>', unsafe_allow_html=True)
 
-# Warning if Gemini API Key is missing
+# Warning if Groq API Key is missing
 if backend_online and not is_configured:
-    st.warning("⚠️ GEMINI_API_KEY is not configured in settings. RAG queries will return errors.")
+    st.warning("⚠️ GROQ_API_KEY is not configured in settings. RAG queries will return errors.")
 
 # Set columns depending on solver visibility
 if show_solver:

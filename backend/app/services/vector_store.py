@@ -2,7 +2,7 @@ from altair.utils import Optional
 import os
 from typing import List, Dict, Any
 from langchain_chroma import Chroma
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_core.documents import Document
 from backend.app.core.config import settings
 from loguru import logger
@@ -13,17 +13,15 @@ class VectorStoreService:
         os.makedirs(settings.CHROMA_PERSIST_DIRECTORY, exist_ok=True)
         os.makedirs(settings.RAW_DATA_DIRECTORY, exist_ok=True)
         
-        self.api_key = settings.GEMINI_API_KEY
         self._vector_store = None
 
     @property
-    def embeddings(self) -> GoogleGenerativeAIEmbeddings:
-        """Instantiate GoogleGenerativeAIEmbeddings."""
-        if not self.api_key:
-            raise ValueError("GEMINI_API_KEY is missing. Please configure it in your settings.")
-        return GoogleGenerativeAIEmbeddings(
-            model=settings.EMBEDDING_MODEL,
-            google_api_key=self.api_key
+    def embeddings(self) -> HuggingFaceEmbeddings:
+        """Instantiate local HuggingFaceEmbeddings."""
+        logger.info(f"Loading local HuggingFace embeddings: {settings.EMBEDDING_MODEL}")
+        return HuggingFaceEmbeddings(
+            model_name=settings.EMBEDDING_MODEL,
+            model_kwargs={"device": "cpu"}
         )
 
     @property
@@ -32,7 +30,7 @@ class VectorStoreService:
         if self._vector_store is None:
             logger.info(f"Connecting to ChromaDB at {settings.CHROMA_PERSIST_DIRECTORY}")
             self._vector_store = Chroma(
-                collection_name="engineering_physics_docs",
+                collection_name="engineering_physics_docs_hf",
                 embedding_function=self.embeddings,
                 persist_directory=settings.CHROMA_PERSIST_DIRECTORY
             )

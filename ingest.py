@@ -19,9 +19,9 @@ from backend.app.core.config import settings
 def main():
     logger.info("Starting EngineeringPhysicsGPT CLI Ingestion Pipeline...")
 
-    # Validate Gemini API Key configuration
-    if not settings.GEMINI_API_KEY:
-        logger.error("GEMINI_API_KEY environment variable is not configured. Ingestion aborted.")
+    # Validate Groq API Key configuration
+    if not settings.GROQ_API_KEY:
+        logger.error("GROQ_API_KEY environment variable is not configured. Ingestion aborted.")
         sys.exit(1)
 
     # Initialize modular ingestion components
